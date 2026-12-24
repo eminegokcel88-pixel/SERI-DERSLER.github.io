@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SERİ DERSLER - 7. sınıf Fen Bilimleri konu anlatımı, testler ve eğlenceli etkinlikler.">
+  <title>SERİ DERSLER | Fen Bilimleri</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="jett">
+
+  <header class="topbar">
+    <div class="brand" onclick="showHome()">⚡ SERİ DERSLER</div>
+    <div class="top-stats">
+      <span>⭐ <b id="xp">0</b> XP</span>
+      <span>🏆 <b id="level">1</b>. Seviye</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- KARAKTER SEÇİMİ -->
+    <section id="characterScreen" class="screen">
+      <div class="welcome">
+        <span class="eyebrow">FEN BİLİMLERİ MACERASI</span>
+        <h1>Kendi dünyanı seç!</h1>
+        <p>Karakterini seç, kendi temanda öğrenmeye başla.</p>
+      </div>
+
+      <div class="characters">
+
+        <button class="character jett-card" onclick="chooseCharacter('jett')">
+          <img src="images/jett.png" alt="Jett"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="character-fallback">🌪️</span>
+          <h2>JETT</h2>
+          <p>Rüzgârın gücü seninle!</p>
+          <span class="choose-label">DÜNYAYI SEÇ →</span>
+        </button>
+
+        <button class="character gojo-card" onclick="chooseCharacter('gojo')">
+          <img src="images/gojo.png" alt="Gojo"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="character-fallback">♾️</span>
+          <h2>GOJO SATORU</h2>
+          <p>Sonsuzluk seni bekliyor!</p>
+          <span class="choose-label">DÜNYAYI SEÇ →</span>
+        </button>
+
+        <button class="character melody-card" onclick="chooseCharacter('melody')">
+          <img src="images/melody.png" alt="My Melody"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="character-fallback">🎀</span>
+          <h2>MY MELODY</h2>
+          <p>Pembe ve eğlenceli bir dünya!</p>
+          <span class="choose-label">DÜNYAYI SEÇ →</span>
+        </button>
+
+        <button class="character minecraft-card" onclick="chooseCharacter('minecraft')">
+          <img src="images/villager.png" alt="Minecraft Köylüsü"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="character-fallback">🟩</span>
+          <h2>MINECRAFT</h2>
+          <p>Hımmm! Köy macerası başlıyor!</p>
+          <span class="choose-label">DÜNYAYI SEÇ →</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ANA SAYFA -->
+    <section id="homeScreen" class="screen hidden">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="eyebrow">MACERANA HOŞ GELDİN</span>
+          <h1 id="welcomeTitle">Selam, bilim kaşifi!</h1>
+          <p id="welcomeMessage">Öğrenmeye hazır mısın?</p>
+          <button class="primary-btn" onclick="showUnits()">DERSLERE BAŞLA 🚀</button>
+        </div>
+        <div class="hero-character" id="heroCharacter">🌪️</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">⭐ <b id="homeXP">0</b><small>Toplam XP</small></div>
+        <div class="stat-card">📝 <b id="testCount">0</b><small>Çözülen test</small></div>
+        <div class="stat-card">🏆 <b id="levelHome">1</b><small>Seviye</small></div>
+      </div>
+
+      <div class="character-talk">
+        <div class="talk-avatar" id="talkEmoji">🌪️</div>
+        <div>
+          <b id="talkName">Jett</b>
+          <p id="talkMessage">Haydi bilim macerasına başlayalım!</p>
+        </div>
+      </div>
+
+      <h2 class="section-heading">📚 Fen Bilimleri Üniteleri</h2>
+
+      <div class="units">
+        <article class="unit unit-three">
+          <div class="unit-icon">🫀</div>
+          <span class="unit-number">3. ÜNİTE</span>
+          <h2>Vücudumuzdaki Sistemler</h2>
+          <p>Sinir sistemi, duyu organları, destek ve hareket sistemi...</p>
+          <button class="primary-btn" onclick="openUnit(3)">ÜNİTEYİ KEŞFET →</button>
+        </article>
+
+        <article class="unit unit-four">
+          <div class="unit-icon">🌈</div>
+          <span class="unit-number">4. ÜNİTE</span>
+          <h2>Işığın Kırılması ve Mercekler</h2>
+          <p>Işığın kırılması, mercekler ve günlük yaşam uygulamaları...</p>
+          <button class="primary-btn" onclick="openUnit(4)">ÜNİTEYİ KEŞFET →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ÜNİTE EKRANI -->
+    <section id="unitScreen" class="screen hidden">
+      <button class="back-btn" onclick="showHome()">← ANA SAYFA</button>
+      <div id="unitContent"></div>
+    </section>
+
+    <!-- KONU ANLATIMI -->
+    <section id="lessonScreen" class="screen hidden">
+      <button class="back-btn" onclick="openUnit(currentUnit)">← ÜNİTEYE DÖN</button>
+      <div id="lessonContent"></div>
+    </section>
+
+    <!-- TEST -->
+    <section id="testScreen" class="screen hidden">
+      <button class="back-btn" onclick="openUnit(currentUnit)">← ÜNİTEYE DÖN</button>
+      <div id="testContent"></div>
+    </section>
+
+    <!-- ETKİNLİK -->
+    <section id="activityScreen" class="screen hidden">
+      <button class="back-btn" onclick="openUnit(currentUnit)">← ÜNİTEYE DÖN</button>
+      <div id="activityContent"></div>
+    </section>
+
+    <!-- BAŞARILAR -->
+    <section id="achievementScreen" class="screen hidden">
+      <button class="back-btn" onclick="showHome()">← ANA SAYFA</button>
+      <div id="achievementContent"></div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button onclick="showHome()">🏠<small>Ana Sayfa</small></button>
+    <button onclick="showUnits()">📚<small>Dersler</small></button>
+    <button onclick="showTests()">📝<small>Testler</small></button>
+    <button onclick="showActivitiesNavigation()">🎮<small>Etkinlikler</small></button>
+    <button onclick="showAchievements()">🏆<small>Başarılar</small></button>
+  </nav>
+
+  <footer>SERİ DERSLER ⚡ | Öğrenmek artık çok daha eğlenceli!</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
